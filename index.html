@@ -397,7 +397,10 @@ async function carga(){try{const r=await fetch(C+'/api/muro',{cache:'no-store'})
   const ids=new Set(data.map(d=>d.id));const nuevos=new Set(vistos?data.filter(d=>!vistos.has(d.id)).map(d=>d.id):[]);
   $('muro').hidden=false;pinta(nuevos);const prim=data.find(d=>nuevos.has(d.id));if(prim)toast(prim);vistos=ids}catch(e){}}
 $('mmoreb').addEventListener('click',()=>{todos=true;pinta(new Set())});
-if(new URLSearchParams(location.search).get('gracias'))$('mgracias').hidden=false;
+const Q=new URLSearchParams(location.search);
+if(Q.get('gracias')||Q.get('tx')){$('mgracias').hidden=false;setTimeout(()=>{const m=$('muro');if(!m.hidden)m.scrollIntoView({behavior:'smooth'})},1200)}
+const TX=Q.get('tx')||Q.get('txn_id');
+if(TX&&/^[A-Z0-9]{8,30}$/.test(TX)){fetch(C+'/paypal-pdt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tx:TX})}).then(()=>carga()).catch(()=>{});try{history.replaceState(null,'',location.pathname+'?gracias=1')}catch(e){}}
 carga();setInterval(()=>{if(document.visibilityState==='visible')carga()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')carga()});
 setInterval(()=>{if(data.length)pinta(new Set())},60000);
@@ -532,7 +535,7 @@ const TIERS=[[10,'Rodamientos nuevos'],[25,'Comida y agua de un viaje'],[40,'Un 
 const drawTiers=()=>{$('tiers').innerHTML=TIERS.map(([v,t])=>`<button type="button" data-amt="${v}" aria-pressed="${amt===v&&!$('damt').value}"><b>$${v}</b>${esc(t)}</button>`).join('')};
 const nom64=v=>{v=v.normalize('NFC').replace(/\s+/g,' ').trim();v=[...v].slice(0,40).join('');if(!v)return '';let b='';new TextEncoder().encode(v).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const drawDon=()=>{$('dppt').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;const n=nom64($('dname').value);$('dstripe').href=CFG.stripe+(n?'?client_reference_id='+n:'');
-$('dpp').href=CFG.ppbiz?'https://www.paypal.com/cgi-bin/webscr?'+new URLSearchParams({cmd:'_donations',business:CFG.ppbiz,item_name:'Donación a Sobre Ruedas',amount:amt,currency_code:'USD',custom:n?'sr.'+n:'sr',notify_url:CFG.api+'/paypal-ipn',return:'https://teamsobreruedas.com/?gracias=1#muro',no_shipping:'1'}):'https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
+$('dpp').href=CFG.ppbiz?'https://www.paypal.com/cgi-bin/webscr?'+new URLSearchParams({cmd:'_donations',business:CFG.ppbiz,item_name:'Donación a Sobre Ruedas',amount:amt,currency_code:'USD',custom:n?'sr.'+n:'sr',notify_url:CFG.api+'/paypal-ipn',return:'https://teamsobreruedas.com/?gracias=1',no_shipping:'1'}):'https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
 $('dname').addEventListener('input',()=>drawDon());if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(!b)return;amt=+b.dataset.amt;$('damt').value='';drawTiers();drawDon()});
 $('damt').addEventListener('input',e=>{const v=Math.floor(+e.target.value);amt=v>0?v:25;drawTiers();drawDon()});

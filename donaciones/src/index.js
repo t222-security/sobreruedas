@@ -1,6 +1,7 @@
 // Muro de donantes de Sobre Ruedas
 // - POST /stripe      : webhook de Stripe (checkout.session.completed del Payment Link)
 // - POST /paypal-ipn  : notificación IPN de PayPal (solo pagos marcados "sr" desde el sitio)
+// - POST /paypal-pdt  : el sitio manda el tx al volver de PayPal; se confirma con PayPal (PDT)
 // - GET  /api/muro    : lista pública para el sitio
 // - GET  /admin       : página para agregar Zelle a mano y ocultar entradas (usuario: admin)
 
@@ -17,6 +18,7 @@ export default {
       if (p === "/api/muro" && req.method === "GET") return cors(req, await muro(env));
       if (p === "/stripe" && req.method === "POST") return await stripe(req, env);
       if (p === "/paypal-ipn" && req.method === "POST") return await paypal(req, env);
+      if (p === "/paypal-pdt" && req.method === "POST") return cors(req, await paypalPdt(req, env));
       if (p.startsWith("/admin")) return await admin(req, env, p);
       return new Response("Sobre Ruedas · donaciones", { status: 404 });
     } catch (e) {
@@ -130,7 +132,12 @@ async function paypal(req, env) {
     body: "cmd=_notify-validate&" + raw,
   });
   if ((await v.text()).trim() !== "VERIFIED") return new Response("no verificado", { status: 200 });
-  const f = new URLSearchParams(raw);
+  const r = await guardarPaypal(env, new URLSearchParams(raw));
+  return new Response(r, { status: 200 });
+}
+
+// Valida y guarda un pago de PayPal (viene del IPN o del PDT)
+async function guardarPaypal(env, f) {
   const custom = f.get("custom") || "";
   const receptor = (f.get("receiver_email") || f.get("business") || "").toLowerCase();
   if (
@@ -139,9 +146,9 @@ async function paypal(req, env) {
     !/^sr(\.|$)/.test(custom) ||
     (env.PAYPAL_EMAIL && receptor !== env.PAYPAL_EMAIL.toLowerCase())
   )
-    return new Response("ignorado", { status: 200 });
+    return "ignorado";
   const cents = Math.round(parseFloat(f.get("mc_gross")) * 100);
-  if (!(cents > 0)) return new Response("ignorado", { status: 200 });
+  if (!(cents > 0) || !f.get("txn_id")) return "ignorado";
   await guardar(env, {
     id: "paypal:" + f.get("txn_id"),
     nombre: decodificarNombre(custom.slice(3)),
@@ -149,7 +156,28 @@ async function paypal(req, env) {
     fuente: "paypal",
     creado: Math.floor(Date.now() / 1000),
   });
-  return new Response("ok", { status: 200 });
+  return "ok";
+}
+
+// PDT: al volver al sitio, PayPal da el número de transacción (tx) y lo confirmamos con PayPal
+async function paypalPdt(req, env) {
+  if (!env.PAYPAL_PDT_TOKEN) return json({ error: "sin configurar" }, 503);
+  const { tx } = await req.json().catch(() => ({}));
+  if (!tx || !/^[A-Z0-9]{8,30}$/.test(tx)) return json({ error: "tx inválido" }, 400);
+  const v = await fetch("https://www.paypal.com/cgi-bin/webscr", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "sobreruedas-pdt" },
+    body: new URLSearchParams({ cmd: "_notify-synch", tx, at: env.PAYPAL_PDT_TOKEN }).toString(),
+  });
+  const lineas = (await v.text()).split("\n");
+  if (lineas[0].trim() !== "SUCCESS") return json({ estado: "no confirmado" }, 200);
+  const dec = (x) => { x = x.replace(/\+/g, " "); try { return decodeURIComponent(x); } catch { return unescape(x); } };
+  const f = new URLSearchParams();
+  for (const l of lineas.slice(1)) {
+    const i = l.indexOf("=");
+    if (i > 0) f.set(dec(l.slice(0, i)), dec(l.slice(i + 1)));
+  }
+  return json({ estado: await guardarPaypal(env, f) });
 }
 
 // ---------- admin (Zelle a mano, ocultar) ----------
