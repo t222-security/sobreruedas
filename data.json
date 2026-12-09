@@ -1,0 +1,105 @@
+{
+  "_ayuda": "Cambia los números aquí y guarda. La página se actualiza sola al recargar.",
+  "estadisticas": {
+    "facebook": 51000,
+    "instagram": 20200,
+    "vistas_mes": 4100000
+  },
+  "donaciones": {
+    "meta": 0,
+    "recaudado": 0,
+    "meta_texto": "Meta: ruedas y protecciones nuevas"
+  },
+  "videos": [
+    {
+      "foto": "ruta",
+      "id": "1764737728222291",
+      "vistas": "1M",
+      "titulo": "A rodar"
+    },
+    {
+      "foto": "multitud",
+      "id": "1634429635020573",
+      "vistas": "359K",
+      "titulo": "Toda la tropa reunida"
+    },
+    {
+      "foto": "azotea",
+      "id": "874621775443567",
+      "vistas": "286K",
+      "titulo": "Salto en la azotea"
+    },
+    {
+      "foto": "rio",
+      "id": "1571942058050150",
+      "vistas": "285K",
+      "titulo": "Día de río"
+    },
+    {
+      "foto": "minas",
+      "id": "3616886518477703",
+      "vistas": "261K",
+      "titulo": "Llegando a Minas"
+    },
+    {
+      "foto": "torre",
+      "id": "2085971525285980",
+      "vistas": "187K",
+      "titulo": "La torre"
+    },
+    {
+      "foto": "yojaner",
+      "id": "1690853139116465",
+      "vistas": "178K",
+      "titulo": "Yojaner en la carretera"
+    },
+    {
+      "foto": "arcoiris",
+      "id": "1596502821934623",
+      "vistas": "176K",
+      "titulo": "Arcoíris en la ruta"
+    },
+    {
+      "foto": "vuelo",
+      "id": "992461023694202",
+      "vistas": "166K",
+      "titulo": "Volando"
+    },
+    {
+      "foto": "helicoptero",
+      "id": "1722749542757214",
+      "vistas": "149K",
+      "titulo": "Frente al helicóptero"
+    },
+    {
+      "foto": "glorieta",
+      "id": "1129653422794011",
+      "vistas": "135K",
+      "titulo": "Rodando en la glorieta"
+    },
+    {
+      "foto": "najasa",
+      "id": "2344173666412583",
+      "vistas": "131K",
+      "titulo": "Llegamos a Najasa"
+    },
+    {
+      "foto": "mortal",
+      "id": "2234892947237260",
+      "vistas": "110K",
+      "titulo": "De cabeza"
+    },
+    {
+      "foto": "lago",
+      "id": "1596917628426669",
+      "vistas": "77K",
+      "titulo": "¡Al agua!"
+    },
+    {
+      "foto": "flip",
+      "id": "2068447060435592",
+      "vistas": "76K",
+      "titulo": "Mortal en el portal"
+    }
+  ]
+}
