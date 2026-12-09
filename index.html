@@ -400,7 +400,7 @@ $('mmoreb').addEventListener('click',()=>{todos=true;pinta(new Set())});
 const Q=new URLSearchParams(location.search);
 if(Q.get('gracias')||Q.get('tx')){$('mgracias').hidden=false;setTimeout(()=>{const m=$('muro');if(!m.hidden)m.scrollIntoView({behavior:'smooth'})},1200)}
 const TX=Q.get('tx')||Q.get('txn_id');
-if(TX&&/^[A-Z0-9]{8,30}$/.test(TX)){fetch(C+'/paypal-pdt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tx:TX})}).then(()=>carga()).catch(()=>{});try{history.replaceState(null,'',location.pathname+'?gracias=1')}catch(e){}}
+if(TX&&/^[A-Z0-9]{8,30}$/.test(TX)){fetch(C+'/paypal-pdt',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({tx:TX})}).then(()=>carga()).catch(()=>{});try{history.replaceState(null,'',location.pathname+'?gracias=1')}catch(e){}}
 carga();setInterval(()=>{if(document.visibilityState==='visible')carga()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')carga()});
 setInterval(()=>{if(data.length)pinta(new Set())},60000);
