@@ -86,7 +86,7 @@ nav ul a:hover{background:var(--card)}
 <nav><div class="wrap">
   <a class="brand" href="#inicio" aria-label="Sobre Ruedas, inicio"><svg><use href="#lg" fill="currentColor"/></svg><span>Sobre Ruedas</span></a>
   <ul><li><a href="#historia">La historia</a></li><li><a href="#ruta">La ruta</a></li><li><a href="#videos">Videos</a></li><li><a href="#equipo">El equipo</a></li></ul>
-  <a class="navdon" href="#donar">Donar</a>
+  <a class="navdon" href="#donar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>Donar</a>
 </div></nav>
 
 <style>
@@ -129,7 +129,7 @@ nav ul a:hover{background:var(--card)}
       <h1>Jóvenes, patines y kilómetros de <span class="rw" id="rw"><span class="on">adrenalina</span><span>aventura</span><span>familia</span><span>carretera</span><span>sueños</span></span></h1>
       <p>Una pandilla de muchachos cubanos que convirtió unos patines en su forma de recorrer la isla. Ayúdalos a seguir rodando.</p>
     </div>
-    <div class="cta"><a class="btn" href="#donar">Quiero ayudar</a><a class="btn ghost" href="#historia">Conoce su historia</a></div>
+    <div class="cta"><a class="btn" href="#donar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>Quiero ayudar</a><a class="btn ghost" href="#historia">Conoce su historia<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div></div>
 </header>
 
@@ -275,7 +275,7 @@ nav ul a:hover{background:var(--card)}
 .rnav button:hover{background:var(--ink);color:var(--bg)}
 </style>
 <section class="band" id="videos"><div class="wrap">
-  <div class="head"><h2 class="rv">Los videos</h2><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><p>Más de un millón de vistas en uno solo. Toca un video para verlo en Facebook.</p><div class="rnav"><button type="button" id="rprev" aria-label="Anteriores">←</button><button type="button" id="rnext" aria-label="Siguientes">→</button></div></div></div>
+  <div class="head"><h2 class="rv">Los videos</h2><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><p>Más de un millón de vistas en uno solo. Toca un video para verlo en Facebook.</p><div class="rnav"><button type="button" id="rprev" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="rnext" aria-label="Siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
   <div class="reels" id="reels" tabindex="0" aria-label="Videos"></div>
 </div></section>
 
@@ -321,10 +321,10 @@ nav ul a:hover{background:var(--card)}
     <div class="field"><label for="damt">Otra cantidad en dólares</label><input id="damt" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 15"></div>
     <div class="goal"><div class="t"><span id="gname">Meta: ruedas y protecciones nuevas</span><span id="gtxt"></span></div><div class="bar"><i id="gbar"></i></div></div>
     <div class="pays">
-      <a class="btn" id="dstripe" href="#" target="_blank" rel="noopener">Donar con Apple Pay, Google Pay o tarjeta</a>
+      <a class="btn pay" id="dstripe" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl"><b>Donar ahora</b><small>Apple Pay · Google Pay · Tarjeta</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <span class="note" id="snote">Eliges la cantidad en la próxima pantalla.</span>
-      <a class="btn ghost" id="dpp" href="#" target="_blank" rel="noopener" style="color:#fff">Donar con PayPal</a>
-      <div class="zelle" id="zrow"><span>Zelle: <b id="zid"></b></span><button type="button" id="zcopy">Copiar</button></div>
+      <a class="btn ghost" id="dpp" href="#" target="_blank" rel="noopener" style="color:#fff"><span id="dppt">Donar con PayPal</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="zelle" id="zrow"><span>Zelle: <b id="zid"></b></span><button type="button" id="zcopy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copiar</span></button></div>
       <span class="note" id="znote">En la nota de Zelle escribe <b>Sobre Ruedas</b>.</span>
       <span class="note">Todos los pagos van a Food Bridge USA Foundation, Inc. Si usas PayPal, escribe "Sobre Ruedas" en la nota.</span>
     </div>
@@ -462,14 +462,58 @@ document.querySelectorAll('.rv,[data-n],#gbar').forEach(el=>io.observe(el));
 /* Donaciones */
 const TIERS=[[10,'Rodamientos nuevos'],[25,'Comida y agua de un viaje'],[40,'Un juego de ruedas'],[60,'Casco y protecciones']];let amt=25;
 const drawTiers=()=>{$('tiers').innerHTML=TIERS.map(([v,t])=>`<button type="button" data-amt="${v}" aria-pressed="${amt===v&&!$('damt').value}"><b>$${v}</b>${esc(t)}</button>`).join('')};
-const drawDon=()=>{$('dpp').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;$('dpp').href='https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
+const drawDon=()=>{$('dppt').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;$('dpp').href='https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
 $('dstripe').href=CFG.stripe;if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(!b)return;amt=+b.dataset.amt;$('damt').value='';drawTiers();drawDon()});
 $('damt').addEventListener('input',e=>{const v=Math.floor(+e.target.value);amt=v>0?v:25;drawTiers();drawDon()});
 $('dform').addEventListener('submit',e=>e.preventDefault());
-$('zcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CFG.zelle);$('zcopy').textContent='Copiado'}catch(err){$('zcopy').textContent='Cópialo a mano'}setTimeout(()=>$('zcopy').textContent='Copiar',1800)});
+$('zcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CFG.zelle);$('zcopy').lastChild.textContent='Copiado'}catch(err){$('zcopy').lastChild.textContent='Cópialo a mano'}setTimeout(()=>$('zcopy').lastChild.textContent='Copiar',1800)});
 drawTiers();drawDon();if(CFG.meta>0){$('gtxt').textContent=`$${CFG.recaudado} de $${CFG.meta}`;if(CFG.meta_texto)$('gname').textContent=CFG.meta_texto}else document.querySelector('.goal').hidden=true;
 })();
 </script>
+<style id="botones">
+/* Botones v2: relieve, brillo al pasar, presión al tocar, iconos */
+.btn,.navdon{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#ec3b43,#c41e26);box-shadow:inset 0 1px 0 #ffffff47,0 10px 22px -12px #d7262ef0;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background-color .18s,border-color .18s}
+.btn{min-height:56px;gap:10px;padding:0 28px}
+.btn::after,.navdon::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff45 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.btn:hover,.navdon:hover{transform:translateY(-2px);background:linear-gradient(180deg,#f2474f,#c41e26);box-shadow:inset 0 1px 0 #ffffff55,0 16px 30px -12px #d7262e}
+.btn:hover::after,.navdon:hover::after{transform:translateX(130%)}
+.btn:active,.navdon:active{transform:translateY(0) scale(.97);box-shadow:inset 0 3px 8px #00000059;transition-duration:.06s}
+.btn .ic,.navdon .ic,.zelle .ic{width:20px;height:20px;flex:none}
+.btn .go{width:20px;height:20px;flex:none;transition:transform .2s}
+.btn:hover .go{transform:translateX(4px)}
+.navdon{gap:8px}
+.navdon .ic{width:17px;height:17px;animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.2)}30%{transform:scale(.95)}}
+.btn.ghost{background:color-mix(in srgb,currentColor 7%,transparent);border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn.ghost::after{background:linear-gradient(110deg,transparent 35%,#ffffff26 50%,transparent 65%)}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 16%,transparent);border-color:currentColor;box-shadow:none}
+.btn.ghost:active{box-shadow:none}
+.btn.pay{min-height:66px;justify-content:flex-start;text-align:left;padding:0 22px;gap:14px;border-radius:18px}
+.btn.pay .ic{width:26px;height:26px;padding:8px;box-sizing:content-box;border-radius:12px;background:#ffffff26}
+.btn.pay .lbl{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;line-height:1.05}
+.btn.pay .lbl b{font:900 19px Archivo,sans-serif;letter-spacing:.01em}
+.btn.pay .lbl small{font:600 13px Archivo,sans-serif;text-transform:none;letter-spacing:0;opacity:.9}
+.pays .btn.ghost{border-radius:18px;min-height:56px}
+.pays .btn.ghost #dppt{flex:1}
+.tiers button{position:relative;border-width:1.5px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.tiers button:active{transform:scale(.97)}
+.tiers button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(160deg,#d7262e45,#d7262e12);box-shadow:0 0 0 3px #d7262e30,0 12px 24px -14px #d7262e}
+.tiers button[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.zelle{border-style:solid;border-width:1.5px;background:#ffffff08;border-radius:18px}
+.zelle button{display:inline-flex;align-items:center;gap:8px;border-width:1.5px;transition:background .18s,color .18s,transform .18s}
+.zelle button .ic{width:17px;height:17px}
+.zelle button:hover{background:#fff;color:var(--blk)}
+.zelle button:active{transform:scale(.96)}
+.rnav button{display:grid;place-items:center;border-width:1.5px;border-color:var(--line);background:var(--card);transition:transform .18s,background .18s,color .18s,border-color .18s}
+.rnav button svg{width:22px;height:22px}
+.rnav button:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+.rnav button:active{transform:scale(.94)}
+.lbx,.lbp,.lbn{display:grid;place-items:center;border:1.5px solid #ffffff33;transition:background .18s,transform .18s}
+.lbx:hover,.lbp:hover,.lbn:hover{background:#ffffff40}
+.lbx:active,.lbp:active,.lbn:active{transform:scale(.94)}
+@media (max-width:600px){.lbp,.lbn{display:none}}
+.btn:focus-visible,.navdon:focus-visible,.tiers button:focus-visible,.zelle button:focus-visible,.rnav button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style>
 </body>
 </html>
