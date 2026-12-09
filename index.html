@@ -498,7 +498,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('s
 addEventListener('keydown',e=>{if(lb.classList.contains('on')&&e.key==='Escape')closeLb()});
 
 /* Datos (números, videos, donaciones) */
-const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",stripe:"https://buy.stripe.com/28EfZh1aZb1U47K2NReEo00",api:"https://donaciones.teamsobreruedas.com",ppbiz:"",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
+const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",stripe:"https://buy.stripe.com/28EfZh1aZb1U47K2NReEo00",api:"https://donaciones.teamsobreruedas.com",ppbiz:"info@foodbridgeusa.org",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
 const D=await Dp;
 Object.assign(CFG,D.donaciones||{});
 const short=n=>n>=1e6?[+(n/1e6).toFixed(1),'M',1]:n>=1e3?[Math.round(n/1e3),'K',0]:[n,'',0];
