@@ -1,0 +1,17 @@
+name = "sobreruedas-donaciones"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "donaciones.teamsobreruedas.com", custom_domain = true }]
+
+[vars]
+PAYPAL_EMAIL = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sobreruedas-donaciones"
+database_id = "59919957-6dad-4c0b-8de2-83735f66482e"
+
+# Secretos (se ponen en Cloudflare, nunca aquí):
+#   STRIPE_WEBHOOK_SECRET  -> el "Signing secret" del webhook de Stripe (whsec_...)
+#   ADMIN_PASSWORD         -> contraseña de https://donaciones.teamsobreruedas.com/admin (usuario: admin)

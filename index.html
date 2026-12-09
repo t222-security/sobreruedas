@@ -319,6 +319,7 @@ nav ul a:hover{background:var(--card)}
     <p class="lead">Cada viaje gasta ruedas, rodamientos y protecciones, y lleva comida y agua para la carretera. Con poquito haces que la próxima aventura sea posible.</p>
     <div class="tiers" id="tiers"></div>
     <div class="field"><label for="damt">Otra cantidad en dólares</label><input id="damt" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 15"></div>
+    <div class="field"><label for="dname">Tu nombre en el muro de donantes</label><input id="dname" maxlength="40" autocomplete="name" placeholder="Opcional · si lo dejas vacío sales como Anónimo"></div>
     <div class="goal"><div class="t"><span id="gname">Meta: ruedas y protecciones nuevas</span><span id="gtxt"></span></div><div class="bar"><i id="gbar"></i></div></div>
     <div class="pays">
       <a class="btn pay" id="dstripe" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl"><b>Donar ahora</b><small>Apple Pay · Google Pay · Tarjeta</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -335,6 +336,73 @@ nav ul a:hover{background:var(--card)}
     <div class="gear"><div><b>¿Tienes patines o protecciones para donar?</b><span>También recibimos equipos usados en buen estado.</span></div><a class="btn ghost" id="wa3" href="#" target="_blank" rel="noopener">Escríbenos</a></div>
   </form>
 </div></section>
+<style>
+.muro{background:var(--bg);color:var(--ink)}
+.muro [hidden],.muro[hidden],.toast[hidden]{display:none!important}
+.muro .mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:28px}
+.muro h2 .hand{display:block;color:var(--red);font-size:.48em;margin-bottom:6px;transform:rotate(-2deg);transform-origin:left}
+.mmeta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vivo{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.vivo i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #d7262e99;animation:vivo 1.8s infinite}
+@keyframes vivo{70%{box-shadow:0 0 0 9px #d7262e00}100%{box-shadow:0 0 0 0 #d7262e00}}
+.mcount{font-size:15px;color:var(--soft)}.mcount b{color:var(--ink);font-size:18px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.dcard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.dcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.dav{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 18px Archivo,sans-serif;text-transform:uppercase;box-shadow:inset 0 1px 0 #ffffff55}
+.dav svg{width:22px;height:22px}
+.dname{display:block;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsub{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.damt{font:900 italic 24px/1 Archivo,sans-serif;color:var(--red)}
+.dcard.nuevo{animation:entra .9s cubic-bezier(.2,.8,.2,1) both;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+@keyframes entra{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.mempty{padding:34px 24px;border-radius:22px;border:2px dashed var(--line);text-align:center}
+.mempty b{display:block;font:900 italic 26px Archivo,sans-serif;text-transform:uppercase;margin-bottom:6px}
+.mempty .btn{margin-top:16px}
+.mmore{display:flex;justify-content:center;margin-top:20px}
+.mmore .btn{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;display:flex;align-items:center;gap:12px;max-width:min(92vw,440px);padding:12px 18px 12px 12px;border-radius:999px;background:#0e0e10;color:#fff;box-shadow:0 18px 40px -12px #000a;transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.2,.8,.2,1);font-weight:600;font-size:15px}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast .dav{width:38px;height:38px;font-size:15px;flex:none}
+.gracias{margin:0 0 22px;padding:16px 20px;border-radius:18px;background:linear-gradient(120deg,var(--red),var(--sun));color:#fff;font-weight:700}
+</style>
+<section class="band muro" id="muro" hidden><div class="wrap">
+  <div class="gracias" id="mgracias" hidden>¡Gracias por tu donación! En unos segundos sales en el muro.</div>
+  <div class="mhead">
+    <h2 class="rv"><span class="hand">gracias de corazón</span>Muro de donantes</h2>
+    <div class="mmeta"><span class="vivo"><i></i>En vivo</span><span class="mcount" id="mcount"></span></div>
+  </div>
+  <ul class="mgrid" id="mgrid" aria-live="polite"></ul>
+  <div class="mempty" id="mempty" hidden><b>Sé el primero del muro</b><span>Tu nombre sale aquí en cuanto dones.</span><br><a class="btn" href="#donar">Donar ahora</a></div>
+  <div class="mmore" id="mmore" hidden><button type="button" class="btn ghost" id="mmoreb">Ver todos</button></div>
+</div></section>
+<div class="toast" id="mtoast" role="status" aria-live="polite"></div>
+<script>
+(()=>{const C=window.MURO_API||"https://donaciones.teamsobreruedas.com";const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>';
+const COL=[['#d7262e','#ff8a3d'],['#2563eb','#22d3ee'],['#7c3aed','#ec4899'],['#059669','#a3e635'],['#ea580c','#facc15'],['#0f766e','#38bdf8']];
+const anon=n=>n==='Anónimo';
+const av=n=>{if(anon(n))return `<span class="dav" style="background:linear-gradient(135deg,#55565c,#2a2a2e)">${HEART}</span>`;let h=0;for(const c of n)h=(h*31+c.codePointAt(0))>>>0;const [a,b]=COL[h%COL.length];const ini=n.split(' ').filter(Boolean).slice(0,2).map(w=>[...w][0]).join('');return `<span class="dav" style="background:linear-gradient(135deg,${a},${b})">${esc(ini)}</span>`};
+const FU={stripe:'Tarjeta o wallet',paypal:'PayPal',zelle:'Zelle',efectivo:'En persona',otro:'Donación'};
+const rtf=new Intl.RelativeTimeFormat('es',{numeric:'auto'});
+const hace=f=>{const s=(new Date(f)-Date.now())/1000;const u=[[60,'second'],[3600,'minute'],[86400,'hour'],[2592000,'day'],[31536000,'month']];if(s>-45)return 'ahora mismo';for(let i=1;i<u.length;i++)if(-s<u[i][0])return rtf.format(Math.round(s/u[i-1][0]),u[i][1]);return rtf.format(Math.round(s/31536000),'year')};
+const money=m=>'$'+(Number.isInteger(m)?m:m.toFixed(2));
+let vistos=null,todos=false,data=[];
+const card=(d,nuevo)=>`<li class="dcard${nuevo?' nuevo':''}">${av(d.nombre)}<span style="min-width:0"><span class="dname">${esc(d.nombre)}</span><span class="dsub">${hace(d.fecha)} · ${esc(FU[d.fuente]||'Donación')}</span></span><span class="damt">${money(d.monto)}</span></li>`;
+function pinta(nuevos){const lim=todos?data.length:12;$('mgrid').innerHTML=data.slice(0,lim).map(d=>card(d,nuevos.has(d.id))).join('');$('mempty').hidden=data.length>0;$('mmore').hidden=todos||data.length<=12}
+let tt;function toast(d){const t=$('mtoast');t.innerHTML=av(d.nombre)+`<span><b>${esc(anon(d.nombre)?'Alguien':d.nombre)}</b> acaba de donar <b>${money(d.monto)}</b> ❤</span>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)}
+async function carga(){try{const r=await fetch(C+'/api/muro',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();data=j.donantes||[];
+  const n=j.total_donaciones||0;$('mcount').innerHTML=n?`<b>${n}</b> ${n===1?'donación':'donaciones'}`:'';
+  const ids=new Set(data.map(d=>d.id));const nuevos=new Set(vistos?data.filter(d=>!vistos.has(d.id)).map(d=>d.id):[]);
+  $('muro').hidden=false;pinta(nuevos);const prim=data.find(d=>nuevos.has(d.id));if(prim)toast(prim);vistos=ids}catch(e){}}
+$('mmoreb').addEventListener('click',()=>{todos=true;pinta(new Set())});
+if(new URLSearchParams(location.search).get('gracias'))$('mgracias').hidden=false;
+carga();setInterval(()=>{if(document.visibilityState==='visible')carga()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')carga()});
+setInterval(()=>{if(data.length)pinta(new Set())},60000);
+})();
+</script>
 
 <style>
 .cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,.8fr);gap:16px;align-items:stretch}
@@ -430,7 +498,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('s
 addEventListener('keydown',e=>{if(lb.classList.contains('on')&&e.key==='Escape')closeLb()});
 
 /* Datos (números, videos, donaciones) */
-const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",stripe:"https://buy.stripe.com/28EfZh1aZb1U47K2NReEo00",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
+const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",stripe:"https://buy.stripe.com/28EfZh1aZb1U47K2NReEo00",api:"https://donaciones.teamsobreruedas.com",ppbiz:"",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
 const D=await Dp;
 Object.assign(CFG,D.donaciones||{});
 const short=n=>n>=1e6?[+(n/1e6).toFixed(1),'M',1]:n>=1e3?[Math.round(n/1e3),'K',0]:[n,'',0];
@@ -462,8 +530,10 @@ document.querySelectorAll('.rv,[data-n],#gbar').forEach(el=>io.observe(el));
 /* Donaciones */
 const TIERS=[[10,'Rodamientos nuevos'],[25,'Comida y agua de un viaje'],[40,'Un juego de ruedas'],[60,'Casco y protecciones']];let amt=25;
 const drawTiers=()=>{$('tiers').innerHTML=TIERS.map(([v,t])=>`<button type="button" data-amt="${v}" aria-pressed="${amt===v&&!$('damt').value}"><b>$${v}</b>${esc(t)}</button>`).join('')};
-const drawDon=()=>{$('dppt').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;$('dpp').href='https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
-$('dstripe').href=CFG.stripe;if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
+const nom64=v=>{v=v.normalize('NFC').replace(/\s+/g,' ').trim();v=[...v].slice(0,40).join('');if(!v)return '';let b='';new TextEncoder().encode(v).forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const drawDon=()=>{$('dppt').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;const n=nom64($('dname').value);$('dstripe').href=CFG.stripe+(n?'?client_reference_id='+n:'');
+$('dpp').href=CFG.ppbiz?'https://www.paypal.com/cgi-bin/webscr?'+new URLSearchParams({cmd:'_donations',business:CFG.ppbiz,item_name:'Donación a Sobre Ruedas',amount:amt,currency_code:'USD',custom:n?'sr.'+n:'sr',notify_url:CFG.api+'/paypal-ipn',return:'https://teamsobreruedas.com/?gracias=1#muro',no_shipping:'1'}):'https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
+$('dname').addEventListener('input',()=>drawDon());if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(!b)return;amt=+b.dataset.amt;$('damt').value='';drawTiers();drawDon()});
 $('damt').addEventListener('input',e=>{const v=Math.floor(+e.target.value);amt=v>0?v:25;drawTiers();drawDon()});
 $('dform').addEventListener('submit',e=>e.preventDefault());

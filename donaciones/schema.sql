@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS donaciones(id TEXT PRIMARY KEY, nombre TEXT, monto_cents INTEGER NOT NULL, fuente TEXT NOT NULL, creado INTEGER NOT NULL, oculto INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS idx_creado ON donaciones(creado DESC);
