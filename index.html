@@ -321,11 +321,12 @@ nav ul a:hover{background:var(--card)}
     <div class="field"><label for="damt">Otra cantidad en dólares</label><input id="damt" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 15"></div>
     <div class="goal"><div class="t"><span id="gname">Meta: ruedas y protecciones nuevas</span><span id="gtxt"></span></div><div class="bar"><i id="gbar"></i></div></div>
     <div class="pays">
-      <a class="btn" id="dpp" href="#" target="_blank" rel="noopener">Donar con PayPal</a>
-      <a class="btn ghost" id="dcard" href="#" target="_blank" rel="noopener" style="color:#fff">Donar con tarjeta, sin cuenta PayPal</a>
+      <a class="btn" id="dstripe" href="#" target="_blank" rel="noopener">Donar con Apple Pay, Google Pay o tarjeta</a>
+      <span class="note" id="snote">Eliges la cantidad en la próxima pantalla.</span>
+      <a class="btn ghost" id="dpp" href="#" target="_blank" rel="noopener" style="color:#fff">Donar con PayPal</a>
       <div class="zelle" id="zrow"><span>Zelle: <b id="zid"></b></span><button type="button" id="zcopy">Copiar</button></div>
       <span class="note" id="znote">En la nota de Zelle escribe <b>Sobre Ruedas</b>.</span>
-      <span class="note">Los pagos van a Food Bridge USA Foundation, Inc. Escribe "Sobre Ruedas" en la nota de PayPal.</span>
+      <span class="note">Todos los pagos van a Food Bridge USA Foundation, Inc. Si usas PayPal, escribe "Sobre Ruedas" en la nota.</span>
     </div>
     <div class="ngo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -429,7 +430,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('s
 addEventListener('keydown',e=>{if(lb.classList.contains('on')&&e.key==='Escape')closeLb()});
 
 /* Datos (números, videos, donaciones) */
-const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
+const CFG={whatsapp:"13053076504",paypalme:"foodbridgeusa",donate:"https://www.paypal.com/donate/?hosted_button_id=H94794MCHNJMC",zelle:"donations@foodbridgeusa.org",stripe:"https://buy.stripe.com/28EfZh1aZb1U47K2NReEo00",facebook:"https://www.facebook.com/profile.php?id=61590493838797",meta:0,recaudado:0};
 const D=await Dp;
 Object.assign(CFG,D.donaciones||{});
 const short=n=>n>=1e6?[+(n/1e6).toFixed(1),'M',1]:n>=1e3?[Math.round(n/1e3),'K',0]:[n,'',0];
@@ -461,8 +462,8 @@ document.querySelectorAll('.rv,[data-n],#gbar').forEach(el=>io.observe(el));
 /* Donaciones */
 const TIERS=[[10,'Rodamientos nuevos'],[25,'Comida y agua de un viaje'],[40,'Un juego de ruedas'],[60,'Casco y protecciones']];let amt=25;
 const drawTiers=()=>{$('tiers').innerHTML=TIERS.map(([v,t])=>`<button type="button" data-amt="${v}" aria-pressed="${amt===v&&!$('damt').value}"><b>$${v}</b>${esc(t)}</button>`).join('')};
-const drawDon=()=>{$('dpp').textContent=`Donar $${amt} con PayPal`;$('dpp').href='https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
-$('dcard').href=CFG.donate;if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
+const drawDon=()=>{$('dpp').textContent=`Donar $${amt} con PayPal`;$('snote').innerHTML=`En la próxima pantalla pon <b>$${amt}</b> o la cantidad que quieras.`;$('dpp').href='https://www.paypal.com/paypalme/'+CFG.paypalme+'/'+amt+'USD'};
+$('dstripe').href=CFG.stripe;if(!CFG.zelle){$('zrow').hidden=true;$('znote').hidden=true}
 $('tiers').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(!b)return;amt=+b.dataset.amt;$('damt').value='';drawTiers();drawDon()});
 $('damt').addEventListener('input',e=>{const v=Math.floor(+e.target.value);amt=v>0?v:25;drawTiers();drawDon()});
 $('dform').addEventListener('submit',e=>e.preventDefault());
