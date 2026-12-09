@@ -90,20 +90,15 @@ nav ul a:hover{background:var(--card)}
 .wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(#0e0e1000,#0e0e10cc);z-index:1;pointer-events:none}
 .col{position:relative;overflow:hidden;background:#000}
-.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
-.col img.on{opacity:1;animation:kb 9s ease-out both}
-.col:nth-child(even) img.on{animation-name:kb2}
+.track{display:flex;flex-direction:column;gap:3px;animation:up var(--d,46s) linear infinite;will-change:transform}
+.col:nth-child(even) .track{animation-name:down}
+.track img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block;flex:none}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @keyframes kb{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.16) translateY(-2%)}}
-@keyframes kb2{from{transform:scale(1.16) translateX(1%)}to{transform:scale(1.03) translateX(-1%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0e0e1066 0%,#0000 22%,#0000 40%,#0e0e10d9 78%,#0e0e10 100%);pointer-events:none}
 .grain{position:absolute;inset:-50%;z-index:1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
 @keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-.bars{position:absolute;z-index:2;top:16px;left:max(5vw,16px);right:max(5vw,16px);display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
-.bars i{height:3px;border-radius:2px;background:#ffffff40;overflow:hidden;position:relative}
-.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.bars i.done::after{transform:none}
-.bars i.now::after{animation:fill var(--t,3.2s) linear forwards}
-@keyframes fill{to{transform:none}}
 .htxt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 max(5vw,16px) clamp(30px,4.5vw,60px)}
 .htxt .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
 .htxt svg.logo{width:clamp(150px,15vw,220px);aspect-ratio:1296/937;color:#fff;filter:drop-shadow(0 6px 20px #0009);margin-bottom:18px}
@@ -117,12 +112,11 @@ nav ul a:hover{background:var(--card)}
 .cta .ghost{color:#fff}
 .scroll{position:absolute;z-index:2;right:max(5vw,16px);top:44px;font-size:20px;color:#fff;opacity:.85;transform:rotate(6deg)}
 @media(max-width:900px){.htxt .wrap{grid-template-columns:1fr}.cta{flex-direction:row;flex-wrap:wrap}}
-@media(max-width:600px){.hero{height:auto}.wall{position:relative;height:62svh;grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(n+3){display:none}.htxt{position:relative;margin-top:-170px}.scroll{display:none}.htxt svg.logo{width:140px}}
+@media(max-width:600px){.hero{height:auto}.wall{position:relative;height:66svh;grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4){display:none}.htxt{position:relative;margin-top:-170px}.scroll{display:none}.htxt svg.logo{width:140px}}
 </style>
 <header class="hero" id="inicio">
   <div class="wall" id="wall"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div>
   <div class="grain"></div>
-  <div class="bars" id="bars" aria-hidden="true"></div>
   <span class="hand scroll" aria-hidden="true">desliza ↓</span>
   <div class="htxt"><div class="wrap">
     <div>
@@ -166,10 +160,11 @@ nav ul a:hover{background:var(--card)}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .pol span{position:absolute;left:12px;right:12px;bottom:10px;color:#1a1a1a;font-size:19px;text-align:center}
 .pol:hover{transform:rotate(0) scale(1.04)!important;z-index:5}
-.p1{width:58%;left:0;top:4%;transform:rotate(-6deg)}
-.p2{width:54%;right:0;top:0;transform:rotate(5deg)}
-.p3{width:56%;left:20%;bottom:0;transform:rotate(-1deg);z-index:2}
-@media(max-width:860px){.story{grid-template-columns:1fr}.stack{height:min(158vw,640px)}.p1{width:52%}.p2{width:52%;top:5%;z-index:1}.p3{width:56%;left:22%}}
+.stack .pol{width:52%;cursor:pointer;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.stack .pol.top{transform:translate(var(--x,0),var(--y,0)) rotate(0deg) scale(1.06);box-shadow:0 30px 60px -20px #000b}
+.stack .pol:hover{transform:translate(var(--x,0),var(--y,0)) rotate(0deg) scale(1.03)}
+.shint{position:absolute;right:0;bottom:-34px;font-size:18px;color:var(--soft)}
+@media(max-width:860px){.story{grid-template-columns:1fr}.stack{height:min(150vw,640px);margin-bottom:40px}.stack .pol{width:56%}}
 </style>
 <section class="band" id="historia"><div class="wrap story">
   <div>
@@ -181,10 +176,8 @@ nav ul a:hover{background:var(--card)}
       <p class="rv">Es una familia que crece en cada parque, en cada pueblo, en cada video. <b>Eso es Sobre Ruedas.</b></p>
     </div>
   </div>
-  <div class="stack rv">
-    <figure class="pol p2" style="margin:0"><img src="img/lago.jpg" alt="Un muchacho salta al lago al atardecer mientras los amigos miran"><span class="hand">¡al agua!</span></figure>
-    <figure class="pol p1" style="margin:0"><img src="img/caida.jpg" alt="Patinador sentado en la calle riéndose tras caerse"><span class="hand">caída con estilo</span></figure>
-    <figure class="pol p3" style="margin:0"><img src="img/vuelo.jpg" alt="Silueta de un joven saltando al agua con el sol detrás"><span class="hand">volando</span></figure>
+  <div class="stack rv" id="stack" aria-label="Fotos: toca una para traerla al frente">
+    <span class="hand shint">toca una foto ↑</span>
   </div>
 </div></section>
 
@@ -227,19 +220,34 @@ nav ul a:hover{background:var(--card)}
 <style>
 .gal{overflow:hidden;padding-block:clamp(48px,7vw,96px);background:var(--card)}
 .gal .wrap{padding:0 max(5vw,16px);margin-bottom:30px}
-.row{display:flex;width:max-content;gap:22px;padding:14px 0;animation:mq 70s linear infinite}
-.row.r2{animation-direction:reverse;animation-duration:80s}
-.gal:hover .row{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+.row{display:flex;gap:22px;padding:18px 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+.row::-webkit-scrollbar{display:none}
+.row.drag{cursor:grabbing}
+.row img{-webkit-user-drag:none;pointer-events:none}
+.row .pol{cursor:zoom-in}
+.ghint{display:block;margin-top:8px;font-size:20px;color:var(--soft)}
+.lb{position:fixed;inset:0;z-index:80;background:#000000f0;display:none}
+.lb.on{display:block}
+.lbs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbs::-webkit-scrollbar{display:none}
+.lbs figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 16px 40px}
+.lbs img{max-width:min(100%,560px);max-height:calc(100% - 60px);object-fit:contain;border-radius:10px;box-shadow:0 20px 60px #000}
+.lbs figcaption{color:#fff;font-size:24px}
+.lbx,.lbp,.lbn{position:absolute;z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:26px;cursor:pointer;backdrop-filter:blur(6px)}
+.lbx{top:14px;right:14px}
+.lbp{left:14px;top:50%;margin-top:-26px}.lbn{right:14px;top:50%;margin-top:-26px}
+.lbc{position:absolute;top:24px;left:50%;transform:translateX(-50%);color:#ccc;font:600 15px Archivo,sans-serif}
+@media(max-width:600px){.lbp,.lbn{display:none}}
 .row .pol{position:relative;width:clamp(170px,18vw,230px);flex:none}
 .row .pol:nth-child(odd){transform:rotate(-2.5deg)}
 .row .pol:nth-child(even){transform:rotate(2deg)}
 .row .pol span{font-size:17px}
 </style>
 <section class="gal" aria-label="Momentos">
-  <div class="wrap"><h2 class="rv">Momentos</h2></div>
+  <div class="wrap"><h2 class="rv">Momentos</h2><span class="hand ghint">desliza con el dedo · toca una foto para verla grande</span></div>
   <div class="row" id="row1"></div>
   <div class="row r2" id="row2"></div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos"><span class="lbc" id="lbc"></span><button class="lbx" id="lbx" type="button" aria-label="Cerrar">×</button><button class="lbp" id="lbp" type="button" aria-label="Anterior">‹</button><button class="lbn" id="lbn" type="button" aria-label="Siguiente">›</button><div class="lbs" id="lbs"></div></div>
 </section>
 
 <style>
@@ -368,15 +376,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('fb').href=CFG.facebook;$('wa2').href='https://wa.me/'+CFG.whatsapp;$('zid').textContent=CFG.zelle;
 $('wa3').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('Hola, quiero donar equipos de patinaje a Sobre Ruedas');
 
-/* Portada viva */
-const POOL=[['vuelo','flip','lago','azotea'],['tanque','arcoiris','equipo-xv','mortal'],['iglesia','escalinata','rio','helicoptero'],['multitud','glorieta','torre','ruta']];
-const cols=[...document.querySelectorAll('#wall .col')];
-cols.forEach((c,i)=>{c.innerHTML=POOL[i].map((n,k)=>`<img src="img/${n}.jpg" alt="Patinadores de Sobre Ruedas" ${k?'loading="lazy"':''} class="${k?'':'on'}">`).join('')});
-const idx=[0,0,0,0];let tick=0;const T=3200;
-const NB=8;$('bars').innerHTML='<i></i>'.repeat(NB);const bars=[...$('bars').children];
-const setBars=()=>{const k=tick%NB;bars.forEach((b,i)=>{b.className=i<k?'done':i===k?'now':'';b.style.setProperty('--t',T+'ms')});};
-const step=()=>{const c=tick%4;const ims=cols[c].children;ims[idx[c]].classList.remove('on');idx[c]=(idx[c]+1)%ims.length;const n=ims[idx[c]];void n.offsetWidth;n.classList.add('on');tick++;setBars()};
-setBars();if(!RM)setInterval(step,T);
+/* Portada viva: columnas de fotos que se mueven sin parar */
+const POOL=[['vuelo','tanque','rio','glorieta','caida','minas'],['flip','arcoiris','multitud','torre','yojaner','escalinata'],['lago','equipo-xv','azotea','najasa','helicoptero','salto'],['mortal','iglesia','ruta','vuelo','arcoiris','multitud']];
+const DUR=[48,40,54,44];
+[...document.querySelectorAll('#wall .col')].forEach((c,i)=>{const im=POOL[i].map((n,k)=>`<img src="img/${n}.jpg" alt="Patinadores de Sobre Ruedas" ${k>1?'loading="lazy"':''} decoding="async">`).join('');c.innerHTML=`<div class="track" style="--d:${DUR[i]}s">${im}${im}</div>`});
 
 /* Palabra que cambia */
 const WORDS=['adrenalina','aventura','familia','carretera','sueños'];let wi=0;
@@ -386,11 +389,51 @@ if(!RM)setInterval(()=>{wi=(wi+1)%WORDS.length;$('rw').innerHTML=`<span>${WORDS[
 const CITIES=['Camagüey','Las Tunas','Najasa','Minas','Puerto Príncipe','Sobre Ruedas'];
 $('tk').innerHTML=[...CITIES,...CITIES,...CITIES,...CITIES].map(c=>`<span>${esc(c)}</span>`).join('');
 
+/* Pila de fotos: toca una y viene al frente */
+const PILE=[['caida','caída con estilo','Patinador sentado en la calle riéndose tras caerse'],['lago','¡al agua!','Un muchacho salta al lago al atardecer mientras los amigos miran'],['flip','mortal en el portal','Patinador dando un mortal sobre sus amigos'],['arcoiris','arcoíris en la ruta','Patinadores en la carretera bajo un arcoíris'],['azotea','sin miedo','Joven saltando desde una azotea'],['rio','día de río','Muchachos nadando en un río'],['vuelo','volando','Silueta de un joven saltando al agua con el sol detrás']];
+const SLOT=[['0%','2%',-7],['46%','0%',6],['22%','16%',-2],['2%','30%',4],['44%','34%',-5],['10%','44%',3],['24%','40%',-1]];
+const st=$('stack');let zTop=PILE.length;
+st.insertAdjacentHTML('beforeend',PILE.map(([n,t,a],i)=>`<figure class="pol${i===PILE.length-1?' top':''}" style="margin:0;position:absolute;left:0;top:0;--x:${SLOT[i][0]};--y:${SLOT[i][1]};--r:${SLOT[i][2]}deg;z-index:${i+1}" tabindex="0" role="button" aria-label="${esc(t)}"><img src="img/${n}.jpg" alt="${esc(a)}" loading="lazy"><span class="hand">${esc(t)}</span></figure>`).join(''));
+const cards=[...st.querySelectorAll('.pol')];
+const posCards=()=>{const W=st.clientWidth,H=st.clientHeight,cw=cards[0].offsetWidth,ch=cards[0].offsetHeight;cards.forEach((c,i)=>{const fx=parseFloat(SLOT[i][0])/46,fy=parseFloat(SLOT[i][1])/44;c.style.setProperty('--x',Math.round(fx*(W-cw))+'px');c.style.setProperty('--y',Math.round(fy*(H-ch))+'px')})};
+const roStack=new ResizeObserver(posCards);roStack.observe(st);
+const toFront=c=>{cards.forEach(x=>x.classList.remove('top'));c.style.zIndex=++zTop;c.classList.add('top')};
+let pileHold=0,pileI=0;
+st.addEventListener('click',e=>{const c=e.target.closest('.pol');if(!c)return;toFront(c);pileHold=performance.now()+7000});
+st.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.pol')){e.preventDefault();toFront(e.target.closest('.pol'));pileHold=performance.now()+7000}});
+if(!RM)setInterval(()=>{if(performance.now()<pileHold)return;toFront(cards[pileI%cards.length]);pileI++},3000);
 /* Galería */
 const G1=[['lago','¡al agua!'],['arcoiris','arcoíris en la ruta'],['azotea','sin miedo'],['najasa','llegamos a Najasa'],['flip','mortal en el portal'],['minas','Minas'],['torre','la torre'],['equipo-xv','el equipo']];
 const G2=[['rio','día de río'],['salto','salto sobre la fila'],['vuelo','volando'],['glorieta','en la glorieta'],['mortal','de cabeza'],['caida','caída con estilo'],['iglesia','la tropa'],['ruta','a rodar']];
-const pol=([n,t])=>`<figure class="pol" style="margin:0"><img src="img/${n}.jpg" alt="${esc(t)}" loading="lazy"><span class="hand">${esc(t)}</span></figure>`;
-$('row1').innerHTML=[...G1,...G1].map(pol).join('');$('row2').innerHTML=[...G2,...G2].map(pol).join('');
+const pol=([n,t],i)=>`<figure class="pol" style="margin:0" data-i="${i}"><img src="img/${n}.jpg" alt="${esc(t)}" loading="lazy"><span class="hand">${esc(t)}</span></figure>`;
+const ALL=[...G1,...G2];
+$('row1').innerHTML=[...G1,...G1].map((g,k)=>pol(g,k%G1.length)).join('');$('row2').innerHTML=[...G2,...G2].map((g,k)=>pol(g,G1.length+k%G2.length)).join('');
+/* Filas: se mueven solas y se pueden arrastrar con el dedo o el mouse */
+const ROWS=[{el:$('row1'),v:.45},{el:$('row2'),v:-.38}];
+ROWS.forEach(r=>{const el=r.el;r.hold=0;r.x=r.v<0?el.scrollWidth/2:0;el.scrollLeft=r.x;
+  const wrap=()=>{const h=el.scrollWidth/2;if(el.scrollLeft>=h)el.scrollLeft-=h;else if(el.scrollLeft<=0)el.scrollLeft+=h};
+  const grab=()=>{r.hold=Infinity};const release=()=>{r.hold=performance.now()+2500;r.x=el.scrollLeft};
+  el.addEventListener('touchstart',grab,{passive:true});el.addEventListener('touchend',release);el.addEventListener('wheel',()=>{r.hold=performance.now()+2500;r.x=el.scrollLeft},{passive:true});
+  el.addEventListener('scroll',()=>{if(r.hold>performance.now()){wrap();r.x=el.scrollLeft}},{passive:true});
+  let sx=0,sl=0,moved=0,down=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=el.scrollLeft;grab();el.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));el.scrollLeft=sl-d;wrap()});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;el.classList.remove('drag');release();el.dataset.moved=moved>6?'1':''});
+  el.addEventListener('click',e=>{if(el.dataset.moved){el.dataset.moved='';return}const f=e.target.closest('.pol');if(f)openLb(+f.dataset.i)});
+});
+if(!RM){const tickRows=()=>{const now=performance.now();ROWS.forEach(r=>{if(now<r.hold)return;const h=r.el.scrollWidth/2;r.x+=r.v;if(r.x>=h)r.x-=h;if(r.x<=0)r.x+=h;r.el.scrollLeft=r.x});requestAnimationFrame(tickRows)};requestAnimationFrame(tickRows)}
+/* Visor de fotos grande, se pasa con el dedo */
+const lb=$('lb'),lbs=$('lbs');
+lbs.innerHTML=ALL.map(([n,t])=>`<figure><img src="img/${n}.jpg" alt="${esc(t)}" loading="lazy"><figcaption class="hand">${esc(t)}</figcaption></figure>`).join('');
+const lbIdx=()=>Math.round(lbs.scrollLeft/lbs.clientWidth);
+const lbCount=()=>{$('lbc').textContent=`${lbIdx()+1} / ${ALL.length}`};
+const openLb=i=>{lb.classList.add('on');document.body.style.overflow='hidden';lbs.scrollLeft=i*lbs.clientWidth;lbCount();$('lbx').focus()};
+const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+const go=d=>lbs.scrollTo({left:Math.max(0,Math.min(ALL.length-1,lbIdx()+d))*lbs.clientWidth,behavior:'smooth'});
+lbs.addEventListener('scroll',lbCount,{passive:true});
+$('lbx').onclick=closeLb;$('lbp').onclick=()=>go(-1);$('lbn').onclick=()=>go(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 /* Reels reales */
 const REELS0=[['ruta','1764737728222291','1M','A rodar'],['multitud','1634429635020573','359K','Toda la tropa reunida'],['azotea','874621775443567','286K','Salto en la azotea'],['rio','1571942058050150','285K','Día de río'],['minas','3616886518477703','261K','Llegando a Minas'],['torre','2085971525285980','187K','La torre'],['yojaner','1690853139116465','178K','Yojaner en la carretera'],['arcoiris','1596502821934623','176K','Arcoíris en la ruta'],['vuelo','992461023694202','166K','Volando'],['helicoptero','1722749542757214','149K','Frente al helicóptero'],['glorieta','1129653422794011','135K','Rodando en la glorieta'],['najasa','2344173666412583','131K','Llegamos a Najasa'],['mortal','2234892947237260','110K','De cabeza'],['lago','1596917628426669','77K','¡Al agua!'],['flip','2068447060435592','76K','Mortal en el portal']];
