@@ -351,7 +351,7 @@ footer .brand,footer .brand svg{color:#fff}
     <div><h2 class="rv">El equipo</h2><p class="rv">Sobre Ruedas es la página de Yojaner y los muchachos. Salen a patinar por carreteras, parques y pueblos de Cuba y graban cada viaje por partes, kilómetro a kilómetro, para que lo vivas con ellos.</p></div>
     <div class="spon rv"><span>Patrocinador oficial</span><img src="img/xvoltage.png" alt="X-Voltage"><span>La energía de los viajes de Sobre Ruedas.</span></div>
   </div>
-  <img class="rv" src="img/yojaner.jpg" alt="Yojaner en la carretera con sombrero">
+  <img class="rv" src="img/yojaner-xv.jpg" alt="Yojaner, de Sobre Ruedas, con camiseta de X-Voltage" style="object-position:50% 30%">
   <img class="rv" src="img/helicoptero.jpg" alt="Cuatro patinadores frente a un helicóptero">
 </div></section>
 
@@ -377,7 +377,7 @@ $('fb').href=CFG.facebook;$('wa2').href='https://wa.me/'+CFG.whatsapp;$('zid').t
 $('wa3').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('Hola, quiero donar equipos de patinaje a Sobre Ruedas');
 
 /* Portada viva: columnas de fotos que se mueven sin parar */
-const POOL=[['vuelo','tanque','rio','glorieta','caida','minas'],['flip','arcoiris','multitud','torre','yojaner','escalinata'],['lago','equipo-xv','azotea','najasa','helicoptero','salto'],['mortal','iglesia','ruta','vuelo','arcoiris','multitud']];
+const POOL=[['vuelo','tanque','rio','glorieta','caida','minas'],['flip','arcoiris','multitud','torre','yojaner-xv','escalinata'],['lago','equipo-xv','azotea','najasa','helicoptero','salto'],['mortal','iglesia','ruta','vuelo','arcoiris','multitud']];
 const DUR=[48,40,54,44];
 [...document.querySelectorAll('#wall .col')].forEach((c,i)=>{const im=POOL[i].map((n,k)=>`<img src="img/${n}.jpg" alt="Patinadores de Sobre Ruedas" ${k>1?'loading="lazy"':''} decoding="async">`).join('');c.innerHTML=`<div class="track" style="--d:${DUR[i]}s">${im}${im}</div>`});
 
@@ -436,7 +436,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')cl
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 /* Reels reales */
-const REELS0=[['ruta','1764737728222291','1M','A rodar'],['multitud','1634429635020573','359K','Toda la tropa reunida'],['azotea','874621775443567','286K','Salto en la azotea'],['rio','1571942058050150','285K','Día de río'],['minas','3616886518477703','261K','Llegando a Minas'],['torre','2085971525285980','187K','La torre'],['yojaner','1690853139116465','178K','Yojaner en la carretera'],['arcoiris','1596502821934623','176K','Arcoíris en la ruta'],['vuelo','992461023694202','166K','Volando'],['helicoptero','1722749542757214','149K','Frente al helicóptero'],['glorieta','1129653422794011','135K','Rodando en la glorieta'],['najasa','2344173666412583','131K','Llegamos a Najasa'],['mortal','2234892947237260','110K','De cabeza'],['lago','1596917628426669','77K','¡Al agua!'],['flip','2068447060435592','76K','Mortal en el portal']];
+const REELS0=[['ruta','1764737728222291','1M','A rodar'],['multitud','1634429635020573','359K','Toda la tropa reunida'],['azotea','874621775443567','286K','Salto en la azotea'],['rio','1571942058050150','285K','Día de río'],['minas','3616886518477703','261K','Llegando a Minas'],['torre','2085971525285980','187K','La torre'],['arcoiris','1596502821934623','176K','Arcoíris en la ruta'],['vuelo','992461023694202','166K','Volando'],['helicoptero','1722749542757214','149K','Frente al helicóptero'],['glorieta','1129653422794011','135K','Rodando en la glorieta'],['najasa','2344173666412583','131K','Llegamos a Najasa'],['mortal','2234892947237260','110K','De cabeza'],['lago','1596917628426669','77K','¡Al agua!'],['flip','2068447060435592','76K','Mortal en el portal']];
 const REELS=(D.videos||[]).length?D.videos.map(v=>[v.foto,v.id,v.vistas,v.titulo]):REELS0;
 const play='<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>';
 $('reels').innerHTML=REELS.map(([img,id,v,t])=>`<a class="reel" href="https://www.facebook.com/reel/${id}" target="_blank" rel="noopener"><img src="img/${img}.jpg" alt="${esc(t)}" loading="lazy" width="380" height="676"><span class="v">${play}${v}</span><span class="pl"><svg viewBox="0 0 12 12" width="22" height="22"><path d="M3 1l8 5-8 5z" fill="#111"/></svg></span><h3>${esc(t)}</h3></a>`).join('');
