@@ -12,16 +12,40 @@
   },
   "videos": [
     {
+      "foto": "sueno",
+      "id": "1884688932889415",
+      "vistas": "2.5M",
+      "titulo": "El sueño de todo patinador"
+    },
+    {
+      "foto": "animal",
+      "id": "2564116704102160",
+      "vistas": "1.5M",
+      "titulo": "El animal"
+    },
+    {
       "foto": "ruta",
       "id": "1764737728222291",
       "vistas": "1M",
       "titulo": "A rodar"
     },
     {
+      "foto": "campo",
+      "id": "1046354984532576",
+      "vistas": "795K",
+      "titulo": "Viaje al campo"
+    },
+    {
       "foto": "multitud",
       "id": "1634429635020573",
       "vistas": "359K",
       "titulo": "Toda la tropa reunida"
+    },
+    {
+      "foto": "ferrocarril",
+      "id": "2598991077269772",
+      "vistas": "347K",
+      "titulo": "En el ferrocarril"
     },
     {
       "foto": "rio",
@@ -36,10 +60,22 @@
       "titulo": "Salto en la azotea"
     },
     {
+      "foto": "cuabas",
+      "id": "3004562223228006",
+      "vistas": "270K",
+      "titulo": "Las Cuabas"
+    },
+    {
       "foto": "minas",
       "id": "3616886518477703",
       "vistas": "262K",
       "titulo": "Llegando a Minas"
+    },
+    {
+      "foto": "lagosuenos",
+      "id": "2528849870893208",
+      "vistas": "236K",
+      "titulo": "En el lago de los sueños"
     },
     {
       "foto": "torre",
