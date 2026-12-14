@@ -149,9 +149,9 @@ nav ul a:hover{background:var(--card)}
 @media(max-width:600px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="stats" aria-label="La página en números"><div class="wrap">
-  <div><b data-n="51" data-s="K">51K</b><span>seguidores en Facebook</span></div>
+  <div><b data-n="54" data-s="K">54K</b><span>seguidores en Facebook</span></div>
   <div><b data-n="20" data-s="K">20K</b><span>en Instagram</span></div>
-  <div><b data-n="4.1" data-s="M" data-d="1">4.1M</b><span>vistas en un mes</span></div>
+  <div><b data-n="2.9" data-s="M" data-d="1">2.9M</b><span>vistas en un mes</span></div>
   <div><b data-n="130" data-s=" km">130 km</b><span>Las Tunas a Camagüey</span></div>
 </div></section>
 <div class="tkw"><div class="ticker" aria-hidden="true"><div id="tk"></div></div></div>
@@ -534,7 +534,7 @@ $('fb').href=CFG.facebook;$('wa2').href='https://wa.me/'+CFG.whatsapp;$('zid').t
 $('wa3').href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent('Hola, quiero donar equipos de patinaje a Sobre Ruedas');
 
 /* Reels reales */
-const REELS0=[['ruta','1764737728222291','1M','A rodar'],['multitud','1634429635020573','359K','Toda la tropa reunida'],['azotea','874621775443567','286K','Salto en la azotea'],['rio','1571942058050150','285K','Día de río'],['minas','3616886518477703','261K','Llegando a Minas'],['torre','2085971525285980','187K','La torre'],['arcoiris','1596502821934623','176K','Arcoíris en la ruta'],['vuelo','992461023694202','166K','Volando'],['helicoptero','1722749542757214','149K','Frente al helicóptero'],['glorieta','1129653422794011','135K','Rodando en la glorieta'],['najasa','2344173666412583','131K','Llegamos a Najasa'],['mortal','2234892947237260','110K','De cabeza'],['lago','1596917628426669','77K','¡Al agua!'],['flip','2068447060435592','76K','Mortal en el portal']];
+const REELS0=[['ruta','1764737728222291','1M','A rodar'],['multitud','1634429635020573','359K','Toda la tropa reunida'],['rio','1571942058050150','306K','Día de río'],['azotea','874621775443567','287K','Salto en la azotea'],['minas','3616886518477703','262K','Llegando a Minas'],['torre','2085971525285980','188K','La torre'],['arcoiris','1596502821934623','176K','Arcoíris en la ruta'],['vuelo','992461023694202','166K','Volando'],['helicoptero','1722749542757214','163K','Frente al helicóptero'],['glorieta','1129653422794011','136K','Rodando en la glorieta'],['najasa','2344173666412583','132K','Llegamos a Najasa'],['mortal','2234892947237260','110K','De cabeza'],['lago','1596917628426669','79K','¡Al agua!'],['flip','2068447060435592','76K','Mortal en el portal']];
 const REELS=(D.videos||[]).length?D.videos.map(v=>[v.foto,v.id,v.vistas,v.titulo]):REELS0;
 const play='<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>';
 $('reels').innerHTML=REELS.map(([img,id,v,t])=>`<a class="reel" href="https://www.facebook.com/reel/${esc(id)}" target="_blank" rel="noopener"><img src="img/${esc(img)}.jpg" alt="${esc(t)}" loading="lazy" width="380" height="676"><span class="v">${play}${esc(v)}</span><span class="pl"><svg viewBox="0 0 12 12" width="22" height="22"><path d="M3 1l8 5-8 5z" fill="#111"/></svg></span><h3>${esc(t)}</h3></a>`).join('');
