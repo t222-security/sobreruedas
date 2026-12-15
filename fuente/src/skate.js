@@ -92,7 +92,7 @@ export function makeSkate(G,pal,o={}){
     guard:mat({color:pal.guard,roughness:.55},{aoK,flex,mir})
   };
   const dm=depthMat(flex);if(o.left)root.scale.z=-1;
-  for(const k in M){const m=new T.Mesh(G[k][l],M[k]);m.customDepthMaterial=dm;m.name=k;m.castShadow=o.shadow!==false;m.receiveShadow=o.shadow!==false&&l==='hi';P[k]=m;root.add(m)}
+  for(const k in M){const m=new T.Mesh(G[k][l]||G[k].lo,M[k]);m.customDepthMaterial=dm;m.name=k;m.castShadow=o.shadow!==false;m.receiveShadow=o.shadow!==false&&l==='hi';P[k]=m;root.add(m)}
   const tireM=mat({color:'#fff',map:o.plain?null:(RT=RT||{})[pal.wheel]||(RT[pal.wheel]=ringText(' SOBRE RUEDAS ✦ 80 MM ✦',pal.wheelInk||'#7a3b00',pal.wheel)),roughness:.32,clearcoat:.5,clearcoatRoughness:.3,emissive:pal.wheel,emissiveIntensity:.10},{aoK:{value:1}});if(o.plain)tireM.color.set(pal.wheel);
   const hubM=mat({color:pal.hub,roughness:.35,clearcoat:.5},{aoK:{value:1}}),bearM=mat({color:'#d9dce0',metalness:1,roughness:.2},{aoK:{value:1}}),shieldM=bearM,axM=mat({color:'#c9ccd1',metalness:1,roughness:.25},{aoK:{value:1}});
   M.tire=tireM;M.hub=hubM;M.bear=bearM;M.ax=axM;
@@ -101,9 +101,9 @@ export function makeSkate(G,pal,o={}){
     const a=new T.Mesh(WP.ax,axM),n=new T.Mesh(WP.nut,axM);g.add(a,n);for(const m of [t,h])m.castShadow=o.shadow!==false;t.receiveShadow=h.receiveShadow=o.shadow!==false&&l==='hi';root.add(g);return{g,spin,t,h,b1,b2,a,n}});
   return{root,P,M,aoK,flex,left:!!o.left,spin(a){for(const w of P.wheels)w.spin.rotation.z=a}};
 }
-export function makeHelmet(G,c){
+export function makeHelmet(c){
   const g=new T.Group(),aoK={value:1};const a=mat({color:c,roughness:.3,clearcoat:1,clearcoatRoughness:.1},{aoK}),b=mat({color:'#1b1b1e',roughness:.8},{aoK});
-  const h=new T.Mesh(G.helmet.hi,a),s=new T.Mesh(G.hstrap.hi,b);h.castShadow=s.castShadow=true;g.add(h,s);g.userData={M:[a,b]};return g;
+  const h=new T.Mesh(undefined,a),s=new T.Mesh(undefined,b);h.castShadow=s.castShadow=true;g.add(h,s);h.visible=s.visible=false;g.userData={M:[a,b],set(H){h.geometry=H.helmet.hi;s.geometry=H.hstrap.hi;h.visible=s.visible=true}};return g;
 }
 
 /* ---------- luz de estudio para reflejos ---------- */

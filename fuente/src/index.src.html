@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-166P2F5LG7"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-166P2F5LG7');</script>
 <meta charset="utf-8">
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5763282953696556" crossorigin="anonymous"></script>
+<!-- Google Analytics y AdSense: se cargan al final de esta pagina, cuando lo importante ya bajo -->
 <meta name="google-adsense-account" content="ca-pub-5763282953696556">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre Ruedas | Patinaje cubano, aventuras y donaciones</title>
@@ -70,7 +66,8 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 @media(max-width:699px),(max-aspect-ratio:1/1){.pin{align-items:flex-end;padding:72px 18px 26px}.txt,.r .txt{width:100%;margin:0;max-width:620px}.txt p{margin-top:12px;max-width:40ch}.btn{min-height:52px;padding:0 22px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>{const c=navigator.connection||{};window.SR={lite:!!c.saveData||/2g/.test(c.effectiveType||'')};if(!SR.lite){SR.bin=fetch('patin.bin');SR.bin.catch(()=>{})}}matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js3')</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-166P2F5LG7');
+{const c=navigator.connection||{},e=c.effectiveType||'';let q=null;try{q=localStorage.getItem('sr3d')}catch(x){}window.SR={m:%%MAPA%%,lite:q!=='1'&&(!!c.saveData||/2g/.test(e)),slow:!!c.saveData||/[23]g/.test(e)||c.downlink<1.4};if(!SR.lite){SR.bin=fetch('patin-base.bin?v='+SR.m['patin-base.bin']);SR.bin.catch(()=>{})}else document.documentElement.classList.add('lite')}matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js3')</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -97,15 +94,15 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .num div{display:flex;flex-direction:column-reverse}.num dd{margin:0;font:900 clamp(20px,2vw,31px)/1 "Archivo Black X",Archivo,sans-serif}.num dt{font-size:14px;font-weight:600}
 #ld{position:absolute;right:12%;top:50%;width:26%;text-align:center;font-weight:700;transition:opacity .3s}#ld i{display:block;height:6px;border-radius:9px;background:#ffffff40;margin-top:10px;overflow:hidden}#ld b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
 .on3d #ld,.no3d #ld{opacity:0}.fb{display:none}.no3d .fb{display:block;position:absolute;right:4%;top:14%;height:72%;width:44%;object-fit:contain}
-.no3d #gl,.no3d #grab{display:none}.fbv{position:absolute;right:13%;top:12%;height:76%;aspect-ratio:9/16;object-fit:cover;border-radius:22px}
-@media(max-width:699px),(max-aspect-ratio:1/1){.hero .pin{padding-bottom:26px}.hero .txt{width:100%;margin-bottom:62px}.hero .txt{max-width:none}.hero h1{font-size:clamp(28px,min(8.6vw,5.3vh),62px);max-width:15em}.cta{margin-top:18px;gap:8px;flex-wrap:nowrap}.cta .btn{padding:0 17px;font-size:15px;white-space:nowrap}.hero .big{bottom:auto;top:17vh}#grab{left:0;width:100%;top:9%;height:42%}#grab span{right:14px;top:4px;font-size:17px}.num{bottom:16px;justify-content:space-between;gap:8px}.num dt{font-size:13px;line-height:1.15}.num dd{font-size:20px}#ld{top:30%;left:25%;right:25%;width:auto}.no3d .fb{left:12%;right:12%;width:76%;top:9%;height:38%}}
+.no3d #gl,.no3d #grab{display:none}.fb[src^=img]{display:block;position:absolute;right:4%;top:14%;height:72%;width:44%;object-fit:contain}.fb{transition:opacity .3s}.on3d .fb{opacity:0;pointer-events:none}.on3d .fbv{display:none}.fb[src^=img]+#ld{top:auto;bottom:13%}#v3{display:none}.lite #v3{display:inline-flex}.fbv{position:absolute;right:13%;top:12%;height:76%;aspect-ratio:9/16;object-fit:cover;border-radius:22px}
+@media(max-width:699px),(max-aspect-ratio:1/1){.hero .pin{padding-bottom:26px}.hero .txt{width:100%;margin-bottom:62px}.hero .txt{max-width:none}.hero h1{font-size:clamp(28px,min(8.6vw,5.3vh),62px);max-width:15em}.cta{margin-top:18px;gap:8px;flex-wrap:nowrap}.cta .btn{padding:0 17px;font-size:15px;white-space:nowrap}.hero .big{bottom:auto;top:17vh}#grab{left:0;width:100%;top:9%;height:42%}#grab span{right:14px;top:4px;font-size:17px}.num{bottom:16px;justify-content:space-between;gap:8px}.num dt{font-size:13px;line-height:1.15}.num dd{font-size:20px}#ld{top:30%;left:25%;right:25%;width:auto}.fb[src^=img]{left:12%;right:12%;width:76%;top:9%;height:38%}.fb[src^=img]+#ld{bottom:auto;top:48%}}
 </style>
 <header class="s hero" id="inicio" data-k="hero" data-nav="r">
   <div class="back" aria-hidden="true"><span class="big">Ruedas</span></div>
   <div class="pin"><button id="grab" type="button" aria-label="Girar el patín con el dedo o con las flechas"><span class="hand">arrástrame y giro</span></button>
-    <img class="fb" src="img/patin.webp" alt="Patín en línea blanco con ruedas amarillas" loading="lazy">
+    <img class="fb" id="fb" src="data:," alt="Patín en línea blanco con ruedas amarillas">
     <div id="ld" role="status">Armando el patín<i><b id="lb"></b></i></div>
-    <div class="txt" style="position:relative;pointer-events:none"><h1>Jóvenes, patines y kilómetros de adrenalina</h1><p>Una pandilla de muchachos cubanos que convirtió unos patines en su forma de recorrer la isla. Ayúdalos a seguir rodando.</p><div class="cta" style="pointer-events:auto"><a class="btn w" href="#donar">Quiero ayudar</a><a class="btn o" href="#historia">Conoce su historia</a></div></div>
+    <div class="txt" style="position:relative;pointer-events:none"><h1>Jóvenes, patines y kilómetros de adrenalina</h1><p>Una pandilla de muchachos cubanos que convirtió unos patines en su forma de recorrer la isla. Ayúdalos a seguir rodando.</p><div class="cta" style="pointer-events:auto"><a class="btn w" href="#donar">Quiero ayudar</a><a class="btn o" href="#historia">Conoce su historia</a><button class="btn o" id="v3" type="button">Ver en 3D</button></div></div>
     <dl class="num"><div><dt>seguidores en Facebook</dt><dd id="n1">54K</dd></div><div><dt>en Instagram</dt><dd id="n2">20K</dd></div><div><dt>vistas en un mes</dt><dd id="n3">2.9M</dd></div></dl>
   </div>
 </header>
@@ -141,6 +138,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .vb{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}.vb button{width:52px;height:52px;border-radius:50%;border:0;background:#fff2;color:#fff;cursor:pointer;display:grid;place-items:center}.vb button:hover{background:#fff4}.vb button svg{width:24px}
 #vc{font-size:15px;color:#c5c5c8}
 .lk{background:none;border:0;color:inherit;font:700 16px Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;margin-top:6px;cursor:pointer}
+@media(max-width:699px),(max-aspect-ratio:1/1){.fbv{right:auto;left:50%;transform:translateX(-50%);top:78px;height:calc(100svh - 336px)}.lite .cta a.o{display:none}}
 .vid.drag,.vid.drag *{cursor:grabbing!important}
 #vw{--c:#555;position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;background:none;overflow:hidden;touch-action:none}#vw::backdrop{background:none}
 #vw::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 42% 50%,color-mix(in srgb,var(--c) 42%,#0a0a0c),#08080a 78%);opacity:0;transition:opacity .3s}#vw.on::before{opacity:.97}
@@ -251,7 +249,7 @@ dialog ul{columns:2 260px;padding:0;list-style:none;margin:0}dialog li{break-ins
 <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></div>
 
 <script>
-{const $=i=>document.getElementById(i),SR=Object.assign(window.SR,{bytes:%%BYTES%%,amt:25,videos:%%VIDEOS%%});
+{const U=p=>SR.m[p]?p+'?v='+SR.m[p]:p,$=i=>document.getElementById(i),SR=Object.assign(window.SR,{bytes:%%BYTES%%,amt:25,videos:%%VIDEOS%%});
 const T=[[10,'Rodamientos nuevos'],[25,'Comida y agua de un viaje'],[40,'Un juego de ruedas'],[60,'Casco y protecciones']];
 $('tiers').innerHTML=T.map(([v,t])=>`<button type="button" data-a="${v}"><b>$${v}</b>${t}</button>`).join('');
 const lista=()=>{const ul=$('vl');ul.textContent='';SR.videos.forEach(v=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b');b.textContent=v.vistas;a.append(b,v.titulo);a.href='https://www.facebook.com/reel/'+encodeURIComponent(v.id);a.target='_blank';a.rel='noopener';li.append(a);ul.append(li)});};
@@ -265,8 +263,8 @@ $('vall').onclick=()=>$('vd').showModal();$('vx').onclick=()=>$('vd').close();$(
 $('zc').onclick=async()=>{try{await navigator.clipboard.writeText('donations@foodbridgeusa.org');$('zc').textContent='Copiado'}catch(e){$('zc').textContent='Cópialo a mano'}setTimeout(()=>$('zc').textContent='Copiar',1800)};draw()
 /* numeros y videos: se cambian en data.json sin tocar el codigo */
 const corto=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':''+n;
-const app=()=>{lista();const e=document.createElement('script');e.src='app.js?v=%%V%%';e.onerror=()=>document.documentElement.classList.add('no3d');document.body.append(e)};
-Promise.race([fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(r,3000,{}))]).catch(()=>({})).then(D=>{const t=D.estadisticas||{};[['facebook','n1'],['instagram','n2'],['vistas_mes','n3']].forEach(([k,i])=>{if(+t[k])$(i).textContent=corto(+t[k])});if((D.videos||[]).length)SR.videos=D.videos;app()});
+const app=()=>{lista();const e=document.createElement('script');e.src=U('app.js');e.onerror=()=>{document.documentElement.classList.add('no3d');SR.listo()};document.body.append(e)};
+Promise.race([fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(r,1200,{}))]).catch(()=>({})).then(D=>{const t=D.estadisticas||{};[['facebook','n1'],['instagram','n2'],['vistas_mes','n3']].forEach(([k,i])=>{if(+t[k])$(i).textContent=corto(+t[k])});if((D.videos||[]).length)SR.videos=D.videos;app()});
 
 /* muro de donantes en vivo */
 {const C='https://donaciones.teamsobreruedas.com',FU={stripe:'Tarjeta o wallet',paypal:'PayPal',zelle:'Zelle',efectivo:'En persona',otro:'Donación'},rtf=new Intl.RelativeTimeFormat('es',{numeric:'auto'});
@@ -276,15 +274,25 @@ const pinta=nu=>{$('mgr').replaceChildren(...data.slice(0,todos?data.length:12).
   const u=data[0],m=$('mult');m.hidden=!u;if(u){const k=el('a','Ver el muro de donantes');k.href='#muro';m.replaceChildren('Última donación: ',el('b',u.nombre),', '+usd(u.monto)+', '+hace(u.fecha)+'.',document.createElement('br'),k)}};
 let tt;const aviso=d=>{const t=$('tst');t.replaceChildren((d.nombre==='Anónimo'?'Alguien':d.nombre)+' acaba de donar ',el('b',usd(d.monto)));t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)};
 const Q=new URLSearchParams(location.search);let ir=!!(Q.get('gracias')||Q.get('tx'));
-const carga=async()=>{try{const r=await fetch(C+'/api/muro',{cache:'no-store'});if(!r.ok)return;const j=await r.json();data=j.donantes||[];const n=j.total_donaciones||0;$('mco').textContent=n?`En vivo, ${n} ${n===1?'donación':'donaciones'}`:'En vivo';const nu=new Set(vis?data.filter(d=>!vis.has(d.id)).map(d=>d.id):[]);$('muro').hidden=false;pinta(nu);const p=data.find(d=>nu.has(d.id));if(p)aviso(p);vis=new Set(data.map(d=>d.id));if(ir){ir=false;setTimeout(()=>$('muro').scrollIntoView(),900)}}catch(e){}};
+const cuenta=n=>{$('mco').textContent=n?`En vivo, ${n} ${n===1?'donación':'donaciones'}`:'En vivo'};try{const g=JSON.parse(localStorage.getItem('sr-muro'));if(g&&g.d.length){data=g.d;cuenta(g.n);$('muro').hidden=false;pinta(new Set())}}catch(e){}
+const carga=async()=>{try{const r=await fetch(C+'/api/muro',{cache:'no-store'});if(!r.ok)return;const j=await r.json();data=j.donantes||[];const n=j.total_donaciones||0;cuenta(n);const nu=new Set(vis?data.filter(d=>!vis.has(d.id)).map(d=>d.id):[]);$('muro').hidden=false;pinta(nu);try{localStorage.setItem('sr-muro',JSON.stringify({n,d:data.slice(0,60)}))}catch(e){}const p=data.find(d=>nu.has(d.id));if(p)aviso(p);vis=new Set(data.map(d=>d.id));if(ir){ir=false;setTimeout(()=>$('muro').scrollIntoView(),900)}}catch(e){}};
 $('mmb').onclick=()=>{todos=true;pinta(new Set())};if(ir)$('mgg').hidden=false;
 const TX=Q.get('tx')||Q.get('txn_id');if(TX&&/^[A-Z0-9]{8,30}$/.test(TX)){fetch(C+'/paypal-pdt',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({tx:TX})}).then(carga).catch(()=>{});try{history.replaceState(null,'',location.pathname+'?gracias=1')}catch(e){}}
-carga().then(()=>{if(location.hash==='#muro')$('muro').scrollIntoView()});setInterval(()=>{if(document.visibilityState==='visible')carga()},15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')carga()});setInterval(()=>{if(data.length)pinta(new Set())},60000)}
+carga().then(()=>{if(location.hash==='#muro')$('muro').scrollIntoView()});let cerca=false,vez=0;new IntersectionObserver(e=>{cerca=e[0].isIntersecting;if(cerca)carga()},{rootMargin:'50%'}).observe($('hoja'));setInterval(()=>{if(document.visibilityState==='visible'&&(cerca||++vez%(SR.slow?8:4)===0))carga()},15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')carga()});setInterval(()=>{if(data.length)pinta(new Set())},60000)}
 
 /* galeria */
 {const mo=$('mo'),B=[...mo.querySelectorAll('button')],pf=$('pf'),im=$('pfi');let k=0;const paso=d=>mo.scrollBy({left:d*(B[0].offsetWidth+20)*2,behavior:'smooth'});$('mol').onclick=()=>paso(-1);$('mor').onclick=()=>paso(1);
-const ver=(i,d)=>{k=i;const b=B[i],s=b.firstElementChild;im.src=`img/g-${b.dataset.f}.webp`;im.alt=s.alt;$('pfc').textContent=b.lastElementChild.textContent;$('pfl').disabled=!i;$('pfr').disabled=i===B.length-1;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const z={duration:d?320:460,easing:'cubic-bezier(.16,1,.25,1)'};if(d)im.animate([{transform:`translateX(${d*60}px)`,opacity:.2},{transform:'none',opacity:1}],z);else{const a=s.getBoundingClientRect(),c=im.getBoundingClientRect();im.animate([{transform:`translate(${a.x+a.width/2-c.x-c.width/2}px,${a.y+a.height/2-c.y-c.height/2}px) scale(${a.width/c.width})`},{transform:'none'}],z)}};
+const ver=(i,d)=>{k=i;const b=B[i],s=b.firstElementChild;im.src=U(`img/g-${b.dataset.f}.webp`);im.alt=s.alt;$('pfc').textContent=b.lastElementChild.textContent;$('pfl').disabled=!i;$('pfr').disabled=i===B.length-1;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const z={duration:d?320:460,easing:'cubic-bezier(.16,1,.25,1)'};if(d)im.animate([{transform:`translateX(${d*60}px)`,opacity:.2},{transform:'none',opacity:1}],z);else{const a=s.getBoundingClientRect(),c=im.getBoundingClientRect();im.animate([{transform:`translate(${a.x+a.width/2-c.x-c.width/2}px,${a.y+a.height/2-c.y-c.height/2}px) scale(${a.width/c.width})`},{transform:'none'}],z)}};
 B.forEach((b,i)=>b.onclick=()=>{pf.showModal();ver(i,0)});const mv=d=>{const i=k+d;if(i>=0&&i<B.length)ver(i,d)};$('pfl').onclick=()=>mv(-1);$('pfr').onclick=()=>mv(1);$('pfx').onclick=()=>pf.close();pf.onclick=e=>{if(e.target.tagName==='FIGURE')pf.close()};pf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});let x0=null;im.onpointerdown=e=>{x0=e.clientX};im.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)mv(e.clientX<x0?1:-1);x0=null};im.style.touchAction='none';im.draggable=false}
+
+/* lo de terceros, cuando la pagina ya esta lista */
+{const trae=(u,f)=>{const e=document.createElement('script');e.async=true;e.src=u;f&&f(e);document.head.append(e)};let ga=0,ad=0;
+const mide=()=>{if(!ga++)trae('https://www.googletagmanager.com/gtag/js?id=G-166P2F5LG7')},anun=()=>{if(!ad++)trae('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5763282953696556',e=>{e.crossOrigin='anonymous'})};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){anun();o.disconnect()}},{rootMargin:'250% 0px'}).observe($('hoja'));
+/* guarda la pagina en el telefono: la proxima vez abre al momento, y tambien sin señal */
+const guarda=()=>{if('serviceWorker'in navigator&&isSecureContext){navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='lista')navigator.serviceWorker.controller?.postMessage(performance.getEntriesByType('resource').map(x=>x.name).filter(x=>x.startsWith(location.origin)&&x.includes('?v=')))});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>g.update()).catch(()=>{})}};
+SR.listo=()=>{setTimeout(()=>{mide();guarda()},600);if(!SR.slow)setTimeout(anun,6000)};setTimeout(mide,12000);
+$('v3').onclick=()=>{try{localStorage.setItem('sr3d','1')}catch(e){}location.reload()}}
 }
 </script>
 </body>
