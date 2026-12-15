@@ -2,7 +2,7 @@
 set -e
 cd "$(dirname "$0")"
 OUT="${1:-..}"
-npx esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.txt=text --loader:.json=json --outfile="$OUT/app.js" --log-level=error
+npx esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.txt=text --loader:.json=json --banner:js="/* Sobre Ruedas 3D */" --outfile="$OUT/app.js" --log-level=error
 OUT="$OUT" python3 - <<'P'
 import json,os,re,hashlib,glob
 o=os.environ['OUT'];H=lambda p:hashlib.sha1(open(o+'/'+p,'rb').read()).hexdigest()[:8]
